@@ -1,0 +1,14 @@
+# Etapa TEST: outro container, so para rodar os testes sobre o que o BUILD compilou
+services:
+  test:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: etapa-test
+    working_dir: /app
+    volumes:
+      - ./:/app                    # le as classes compiladas em target/
+      - maven-cache:/root/.m2
+    command: mvn -B -ntp surefire:test
+
+volumes:
+  maven-cache:
+    name: maven-cache-conversor

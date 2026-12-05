@@ -1,0 +1,14 @@
+# Etapa BUILD: um container so para compilar os fontes
+services:
+  build:
+    image: maven:3.9-eclipse-temurin-17
+    container_name: etapa-build
+    working_dir: /app
+    volumes:
+      - ./:/app                    # codigo do projeto (workspace do Jenkins)
+      - maven-cache:/root/.m2      # cache das dependencias, para nao baixar tudo de novo
+    command: mvn -B -ntp clean test-compile
+
+volumes:
+  maven-cache:
+    name: maven-cache-conversor
